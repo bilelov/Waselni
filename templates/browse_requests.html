@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Requests - Waselni{% endblock %}
+
+{% block content %}
+<h2>Delivery Requests</h2>
+
+<div class="requests-list">
+    {% if requests %}
+        {% for req in requests %}
+        <div class="card request-card">
+            <h4>{{ req.from_city }} → {{ req.to_city }}</h4>
+            <p><strong>Sender:</strong> {{ req.sender.username }}</p>
+            <p><strong>Item:</strong> {{ req.item_description }}</p>
+            <p><strong>Weight:</strong> {{ req.weight }} kg</p>
+            <p><strong>Max Price:</strong> ${{ req.max_price }}</p>
+            <p><strong>Phone:</strong> {{ req.sender.phone }}</p>
+
+            {% if current_user.trips %}
+                <div class="match-options">
+                    <p><strong>Match with your trip:</strong></p>
+                    {% for trip in current_user.trips %}
+                        {% if trip.status == 'available' %}
+                            <a href="{{ url_for('match_request', trip_id=trip.id, request_id=req.id) }}" class="btn btn-small">
+                                Match Trip #{{ trip.id }}
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No pending delivery requests at the moment. Check back later!</p>
+    {% endif %}
+</div>
+{% endblock %}

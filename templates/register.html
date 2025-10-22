@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Waselni{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Register</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label>Username:</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone:</label>
+            <input type="tel" name="phone" required>
+        </div>
+
+        <div class="form-group checkbox">
+            <label>
+                <input type="checkbox" name="is_traveler">
+                I am a traveler (I want to deliver items)
+            </label>
+        </div>
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Traveler Dashboard - Waselni{% endblock %}
+
+{% block content %}
+<h2>Traveler Dashboard</h2>
+
+<div class="dashboard-actions">
+    <a href="{{ url_for('post_trip') }}" class="btn">Post New Trip</a>
+    <a href="{{ url_for('browse_requests') }}" class="btn">Browse Delivery Requests</a>
+</div>
+
+<h3>My Trips</h3>
+<div class="trips-list">
+    {% if trips %}
+        {% for trip in trips %}
+        <div class="card trip-card">
+            <h4>{{ trip.from_city }} → {{ trip.to_city }}</h4>
+            <p><strong>Date:</strong> {{ trip.travel_date }}</p>
+            <p><strong>Max Weight:</strong> {{ trip.max_weight }} kg</p>
+            <p><strong>Price:</strong> ${{ trip.price_per_kg }}/kg</p>
+            <p><strong>Status:</strong> <span class="status-{{ trip.status }}">{{ trip.status }}</span></p>
+            <p><small>Posted: {{ trip.created_at.strftime('%Y-%m-%d %H:%M') }}</small></p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't posted any trips yet. <a href="{{ url_for('post_trip') }}">Post your first trip</a></p>
+    {% endif %}
+</div>
+{% endblock %}

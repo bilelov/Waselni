@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to Waselni</h1>
+    <p>Connect travelers with people who need items delivered</p>
+
+    <div class="hero-cards">
+        <div class="card">
+            <h2>For Travelers</h2>
+            <p>Earn money by delivering items on your journey</p>
+            <ul>
+                <li>Post your travel plans</li>
+                <li>Accept delivery requests</li>
+                <li>Get paid for your service</li>
+            </ul>
+            <a href="{{ url_for('register') }}" class="btn">Register as Traveler</a>
+        </div>
+
+        <div class="card">
+            <h2>For Senders</h2>
+            <p>Send items quickly with trusted travelers</p>
+            <ul>
+                <li>Post delivery requests</li>
+                <li>Browse available travelers</li>
+                <li>Track your deliveries</li>
+            </ul>
+            <a href="{{ url_for('register') }}" class="btn">Register as Sender</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
