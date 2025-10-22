@@ -7,26 +7,28 @@
 
     <div class="hero-cards">
         <div class="card">
-            <h2>For Travelers</h2>
-            <p>Earn money by delivering items on your journey</p>
+            <h2>Travel & Earn</h2>
+            <p>When you travel, earn money by delivering items</p>
             <ul>
                 <li>Post your travel plans</li>
                 <li>Accept delivery requests</li>
                 <li>Get paid for your service</li>
             </ul>
-            <a href="{{ url_for('register') }}" class="btn">Register as Traveler</a>
         </div>
 
         <div class="card">
-            <h2>For Senders</h2>
-            <p>Send items quickly with trusted travelers</p>
+            <h2>Send Items</h2>
+            <p>Need to send something? Find travelers going your way</p>
             <ul>
                 <li>Post delivery requests</li>
                 <li>Browse available travelers</li>
                 <li>Track your deliveries</li>
             </ul>
-            <a href="{{ url_for('register') }}" class="btn">Register as Sender</a>
         </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{{ url_for('register') }}" class="btn" style="font-size: 1.2em; padding: 15px 30px;">Get Started</a>
     </div>
 </div>
 {% endblock %}

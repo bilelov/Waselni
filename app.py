@@ -20,7 +20,6 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String(120), unique=True, nullable=False)
     password_hash = db.Column(db.String(200), nullable=False)
     phone = db.Column(db.String(20))
-    is_traveler = db.Column(db.Boolean, default=False)
     trips = db.relationship('Trip', backref='traveler', lazy=True)
     requests = db.relationship('DeliveryRequest', backref='sender', lazy=True)
 
@@ -63,7 +62,6 @@ def register():
         email = request.form.get('email')
         password = request.form.get('password')
         phone = request.form.get('phone')
-        is_traveler = request.form.get('is_traveler') == 'on'
 
         if User.query.filter_by(username=username).first():
             flash('Username already exists')
@@ -77,8 +75,7 @@ def register():
             username=username,
             email=email,
             password_hash=generate_password_hash(password),
-            phone=phone,
-            is_traveler=is_traveler
+            phone=phone
         )
         db.session.add(user)
         db.session.commit()
@@ -113,20 +110,13 @@ def logout():
 @app.route('/dashboard')
 @login_required
 def dashboard():
-    if current_user.is_traveler:
-        trips = Trip.query.filter_by(traveler_id=current_user.id).order_by(Trip.created_at.desc()).all()
-        return render_template('traveler_dashboard.html', trips=trips)
-    else:
-        requests = DeliveryRequest.query.filter_by(sender_id=current_user.id).order_by(DeliveryRequest.created_at.desc()).all()
-        return render_template('sender_dashboard.html', requests=requests)
+    trips = Trip.query.filter_by(traveler_id=current_user.id).order_by(Trip.created_at.desc()).all()
+    requests = DeliveryRequest.query.filter_by(sender_id=current_user.id).order_by(DeliveryRequest.created_at.desc()).all()
+    return render_template('dashboard.html', trips=trips, requests=requests)
 
 @app.route('/post-trip', methods=['GET', 'POST'])
 @login_required
 def post_trip():
-    if not current_user.is_traveler:
-        flash('Only travelers can post trips')
-        return redirect(url_for('dashboard'))
-
     if request.method == 'POST':
         trip = Trip(
             traveler_id=current_user.id,
@@ -147,10 +137,6 @@ def post_trip():
 @app.route('/request-delivery', methods=['GET', 'POST'])
 @login_required
 def request_delivery():
-    if current_user.is_traveler:
-        flash('Travelers cannot request deliveries')
-        return redirect(url_for('dashboard'))
-
     if request.method == 'POST':
         delivery_request = DeliveryRequest(
             sender_id=current_user.id,

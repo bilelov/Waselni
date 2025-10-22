@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Waselni{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<div class="dashboard-actions">
+    <a href="{{ url_for('post_trip') }}" class="btn">Post a Trip</a>
+    <a href="{{ url_for('request_delivery') }}" class="btn">Request a Delivery</a>
+    <a href="{{ url_for('browse_trips') }}" class="btn">Browse Trips</a>
+    <a href="{{ url_for('browse_requests') }}" class="btn">Browse Requests</a>
+</div>
+
+<h3>My Trips (As Traveler)</h3>
+<div class="trips-list">
+    {% if trips %}
+        {% for trip in trips %}
+        <div class="card trip-card">
+            <h4>{{ trip.from_city }} → {{ trip.to_city }}</h4>
+            <p><strong>Date:</strong> {{ trip.travel_date }}</p>
+            <p><strong>Max Weight:</strong> {{ trip.max_weight }} kg</p>
+            <p><strong>Price:</strong> ${{ trip.price_per_kg }}/kg</p>
+            <p><strong>Status:</strong> <span class="status-{{ trip.status }}">{{ trip.status }}</span></p>
+            <p><small>Posted: {{ trip.created_at.strftime('%Y-%m-%d %H:%M') }}</small></p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't posted any trips yet. <a href="{{ url_for('post_trip') }}">Post your first trip</a></p>
+    {% endif %}
+</div>
+
+<h3>My Delivery Requests (As Sender)</h3>
+<div class="requests-list">
+    {% if requests %}
+        {% for req in requests %}
+        <div class="card request-card">
+            <h4>{{ req.from_city }} → {{ req.to_city }}</h4>
+            <p><strong>Item:</strong> {{ req.item_description }}</p>
+            <p><strong>Weight:</strong> {{ req.weight }} kg</p>
+            <p><strong>Max Price:</strong> ${{ req.max_price }}</p>
+            <p><strong>Status:</strong> <span class="status-{{ req.status }}">{{ req.status }}</span></p>
+            {% if req.trip_id %}
+                <p><strong>Matched with Trip ID:</strong> {{ req.trip_id }}</p>
+            {% endif %}
+            <p><small>Posted: {{ req.created_at.strftime('%Y-%m-%d %H:%M') }}</small></p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't requested any deliveries yet. <a href="{{ url_for('request_delivery') }}">Request your first delivery</a></p>
+    {% endif %}
+</div>
+{% endblock %}

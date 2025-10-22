@@ -13,13 +13,10 @@
             <ul>
                 {% if current_user.is_authenticated %}
                     <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
-                    {% if current_user.is_traveler %}
-                        <li><a href="{{ url_for('post_trip') }}">Post Trip</a></li>
-                        <li><a href="{{ url_for('browse_requests') }}">Browse Requests</a></li>
-                    {% else %}
-                        <li><a href="{{ url_for('request_delivery') }}">Request Delivery</a></li>
-                        <li><a href="{{ url_for('browse_trips') }}">Browse Trips</a></li>
-                    {% endif %}
+                    <li><a href="{{ url_for('post_trip') }}">Post Trip</a></li>
+                    <li><a href="{{ url_for('request_delivery') }}">Request Delivery</a></li>
+                    <li><a href="{{ url_for('browse_trips') }}">Browse Trips</a></li>
+                    <li><a href="{{ url_for('browse_requests') }}">Browse Requests</a></li>
                     <li><a href="{{ url_for('logout') }}">Logout ({{ current_user.username }})</a></li>
                 {% else %}
                     <li><a href="{{ url_for('login') }}">Login</a></li>
